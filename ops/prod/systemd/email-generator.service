@@ -1,0 +1,16 @@
+[Unit]
+Description=Email generator Bun origin
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/current
+EnvironmentFile=%h/.config/email-generator/env
+EnvironmentFile=%h/.config/email-generator/prodctl-ports.env
+Environment=PATH=%h/.bun/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.bun/bin/bun run src/server/server.ts
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

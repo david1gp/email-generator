@@ -1,0 +1,5 @@
+{
+  "units": ["email-generator.service"],
+  "health_path": "/health",
+  "install": ["bun install --production"]
+}
