@@ -6,14 +6,14 @@ Deploy each release to the Bun origin for `email-generator.contentoren.de` and t
 
 ## Decisions
 
-- After GitHub release creation, run `bun run deploy:origin` for the tailnet-only Bun origin and `bun run deploy` for the configured Workers. `ops/release.sh` currently runs only the Worker command automatically, so run `bun run deploy:origin` manually for every release; do not add deployment to the npm publish workflow.
+- After GitHub release creation, `ops/release.sh` runs `bun run deploy`, deploying the configured Workers followed by the tailnet-only Bun origin. Do not add deployment to the npm publish workflow.
 - Let deployment failure fail the release command visibly; deployment remains non-transactional across targets.
 - Run Wrangler with a real Node runtime rather than Bun's `node` shim.
 - Verify the deployed version through existing deployment output and version endpoints where available.
 
 ## Approach
 
-The Worker deployment launcher uses real Node for Wrangler. After the release workflow completes, manually deploy the origin and verify `/version` on the origin and the Worker domains. The deployments are non-transactional; investigate and retry any failed target.
+The Worker deployment launcher uses real Node for Wrangler. After the release workflow completes, verify `/version` on the origin and the Worker domains. The deployments are non-transactional; investigate and retry any failed target. Use `bun run deploy:workers` or `bun run deploy:origin` to deploy either separately.
 
 ## Tasks
 

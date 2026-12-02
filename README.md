@@ -125,7 +125,7 @@ Tests cover API rendering for login codes (extend for registration as needed).
 
 ## Hosting
 
-`email-generator.contentoren.de` runs on a Bun origin on contentoren-server and is accessible only from the tailnet. Deploy it with `bun run deploy:origin`. The public `.contentoren.com`, `.gruppenplan.de`, and `.gruppenplan.com` endpoints remain on Cloudflare Workers; deploy those with `bun run deploy`. Releases require both deployments; see `docs/20260814_deploy_on_release.md`.
+`email-generator.contentoren.de` runs on a Bun origin on contentoren-server and is accessible only from the tailnet. The public `.contentoren.com`, `.gruppenplan.de`, and `.gruppenplan.com` endpoints remain on Cloudflare Workers. `bun run deploy` deploys the Workers and then the origin; use `bun run deploy:workers` or `bun run deploy:origin` for either separately. Releases deploy both; see `docs/20260814_deploy_on_release.md`.
 
 ## Deployment to Cloudflare Workers
 
@@ -146,7 +146,7 @@ Tests cover API rendering for login codes (extend for registration as needed).
 3. **Deploy**:
 
    ```
-   bun run deploy
+   bun run deploy:workers
    ```
 
    (Or `npx wrangler deploy`.)

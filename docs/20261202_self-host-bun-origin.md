@@ -36,14 +36,14 @@ All consumers keep working and are verified end-to-end.
 4. Worker stays for `.contentoren.com`, `.gruppenplan.de`, `.gruppenplan.com`; deployed from the same source.
 5. nikolacalio switches to `https://email-generator.contentoren.com` (deployed before the DNS cutover).
 6. Cutover immediately, no soak/rollback period.
-7. Deploy manually: `bun run deploy:origin` (`prodctl deploy email-generator`), no CI.
+7. Deploy the origin with `bun run deploy:origin` (`prodctl deploy email-generator`), or deploy Workers and origin together with `bun run deploy`; no CI.
 8. Concurrency: one Bun process. Rendering is synchronous JS (ms per email); I/O is concurrent. Add `reusePort` processes only if measured p95 is a problem.
 9. Pandoc hardening P1–P4 deferred (pandoc: no auth on `/convert/*`, no concurrency cap, size checked after buffering, live 0.7.0 vs repo 0.7.1).
 
 ## Tasks
 
 1. ✅ Runtime config (PORT/PRODCTL_PORT_DEFAULT/HOST, VERSION, SIGTERM, in-memory cache for `/` and `/openapi`). Branch `feat/bun-origin` (worktree `/tmp/david/eg-9cfw`), commits `f0d5749`, `0547210`.
-2. ✅ Ops files: `ops/prod/prodctl.json`, `ops/prod/systemd/email-generator.service` (env `%h/.config/email-generator/env`, `MARKDOWN_RENDER_TOKEN`, `VERSION`), script `deploy:origin`.
+2. ✅ Ops files: `ops/prod/prodctl.json`, `ops/prod/systemd/email-generator.service` (env `%h/.config/email-generator/env`, `MARKDOWN_RENDER_TOKEN`), script `deploy:origin`. Leave `VERSION` unset in the origin environment so the runtime uses the deployed package version.
 3. ✅ Deployed: prodctl app `email-generator`, user `email-generator`, `127.0.0.1:8343`, env `/home/email-generator/.config/email-generator/env` (0600), no routes; main `b3b6495`. Load: 50 concurrent renders p50 ~300 ms / p95 ~500–750 ms (single process, sufficient).
    Original task: merge `feat/bun-origin` to main, push; `prodctl create` the bare app **without public route**, write env file (secret copied from the Worker's value source `.env`/`.env.leo`), `bun run deploy:origin`; verify on contentoren-server `curl 127.0.0.1:<port>/health`.
 4. ✅ nikolacalio `53cff52` pushed, Pages deploy `195c0150`, Pages prod env `.com`. Original task: nikolacalio → `.contentoren.com`: env files + `wrangler*.jsonc` + code default; deploy to Pages; smoke one render path.
