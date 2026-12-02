@@ -2,9 +2,9 @@
 
 A lightweight, self-hostable service for rendering HTML emails with React Email.
 
-- **Hassle-free & maintenance-free** – runs entirely on the free tier of Cloudflare Workers.
+- **Self-hostable** – run on Bun or Cloudflare Workers.
 - **Simple to use** – perfect for login codes, registration flows, and other transactional emails.
-- **Flexible** – develop locally with a Bun server, then deploy serverlessly with zero configuration.
+- **Flexible** – develop locally with Bun and deploy to your preferred runtime.
 - **Clean separation** – does not pollute your project with `react` or `react-email` imports or dependencies.
 
 Whether you need a quick drop-in solution or a fully open-source foundation for your project, this microservice makes email generation easy and reliable.
@@ -122,6 +122,10 @@ bun run test:w
 ```
 
 Tests cover API rendering for login codes (extend for registration as needed).
+
+## Hosting
+
+`email-generator.contentoren.de` runs on a Bun origin on contentoren-server and is accessible only from the tailnet. Deploy it with `bun run deploy:origin`. The public `.contentoren.com`, `.gruppenplan.de`, and `.gruppenplan.com` endpoints remain on Cloudflare Workers; deploy those with `bun run deploy`. Releases require both deployments; see `docs/20260814_deploy_on_release.md`.
 
 ## Deployment to Cloudflare Workers
 

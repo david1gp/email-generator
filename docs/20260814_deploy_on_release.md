@@ -2,18 +2,18 @@
 
 ## Goal
 
-Deploy all configured email-generator workers after a successful release, and deploy the current release now.
+Deploy each release to the Bun origin for `email-generator.contentoren.de` and to the Workers serving `email-generator.contentoren.com`, `email-generator.gruppenplan.de`, and `email-generator.gruppenplan.com`.
 
 ## Decisions
 
-- Run `bun run deploy` locally after GitHub release creation; do not add deployment to the npm publish workflow.
+- After GitHub release creation, run `bun run deploy:origin` for the tailnet-only Bun origin and `bun run deploy` for the configured Workers. `ops/release.sh` currently runs only the Worker command automatically, so run `bun run deploy:origin` manually for every release; do not add deployment to the npm publish workflow.
 - Let deployment failure fail the release command visibly; deployment remains non-transactional across targets.
 - Run Wrangler with a real Node runtime rather than Bun's `node` shim.
 - Verify the deployed version through existing deployment output and version endpoints where available.
 
 ## Approach
 
-Add the existing deployment command to the end of the local release workflow, ensure the deployment launcher uses real Node for Wrangler, verify both changes, then deploy the current version and confirm the workers report it.
+The Worker deployment launcher uses real Node for Wrangler. After the release workflow completes, manually deploy the origin and verify `/version` on the origin and the Worker domains. The deployments are non-transactional; investigate and retry any failed target.
 
 ## Tasks
 
