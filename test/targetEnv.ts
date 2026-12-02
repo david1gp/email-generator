@@ -12,7 +12,7 @@ export const targetEnv = {
 export function getTargetBaseUrl(e: TargetEnv): string {
   switch (e) {
     case targetEnv.localhostBun:
-      return "http://localhost:" + serverPortBun
+      return "http://127.0.0.1:" + serverPortBun
     case targetEnv.localhostWorker:
       return "http://localhost:" + serverPortWrangler
     case targetEnv.readFromEnv:

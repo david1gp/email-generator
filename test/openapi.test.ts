@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test"
 import { documentationCacheControl } from "../src/server/cache/workerCache.js"
 import { serverPortBun } from "../src/server/ports/serverPortBun.js"
 
-const BASE_URL = `http://localhost:${serverPortBun}`
+const BASE_URL = `http://127.0.0.1:${serverPortBun}`
 
 describe("openapi endpoints", () => {
   test("openapi endpoint returns JSON", async () => {

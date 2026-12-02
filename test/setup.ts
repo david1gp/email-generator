@@ -2,7 +2,7 @@ import { afterAll, beforeAll } from "bun:test"
 import { type ChildProcess, spawn } from "node:child_process"
 import { serverPortBun } from "../src/server/ports/serverPortBun.js"
 
-const BASE_URL = `http://localhost:${serverPortBun}`
+const BASE_URL = `http://127.0.0.1:${serverPortBun}`
 const HEALTH_URL = BASE_URL + "/health"
 
 process.env.MARKDOWN_RENDER_TOKEN = "dev-only-markdown-token"
