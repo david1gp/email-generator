@@ -64,6 +64,7 @@ export function InvoiceV1Template(p: InvoiceV1Type) {
       {details.length > 0 && (
         <Section className={classArr("mt-2 p-3", "bg-gray-50", "border border-solid border-[#eaeaea] rounded-[8px]")}>
           {details.map((d, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: static detail list rendered once, labels may repeat so the index keeps keys unique
             <Row key={`${i}-${d.label}`} className={"mb-1"}>
               <Column className={"text-gray-600 text-lg"}>{d.label}</Column>
               <Column className={"text-right font-semibold text-lg"}>{d.value}</Column>
