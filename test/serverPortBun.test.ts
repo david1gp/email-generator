@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 
-function readPort(env: Record<string, string>): ReturnType<typeof Bun.spawnSync> {
+function readPort(env: Record<string, string>): Bun.ReadableSyncSubprocess {
   const { PORT: _port, PRODCTL_PORT_DEFAULT: _allocated, ...rest } = process.env
   return Bun.spawnSync(
     [
