@@ -23,7 +23,7 @@
     "uploadImages": "rclone sync -v --progress --track-renames ~/Coding/adaptive/email-generator/images/ email-generator-images:email-generator-images/",
     "generateJpg": "bash ./ops/generateJpg.sh",
     "release": "bash ./ops/release.sh",
-    "format": "biome format --write client src test package.json tsconfig.json tsconfig.lib.json biome.json",
+    "format": "biome format --write .",
     "update": "bun x npm-check-updates -u && bun i",
     "update:commit": "bun x npm-check-updates -u && bun i && git add package.json && bun check && git commit -m \"chore(deps): update dependencies\" && git push",
     "clean": "rm -rf ./dist",
@@ -37,7 +37,7 @@
     "valibot": "^1.2.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.4",
+    "@biomejs/biome": "^2.6.11",
     "@cloudflare/workers-types": "^5.20260706.1",
     "@hono/swagger-ui": "^0.6.1",
     "@react-email/preview-server": "^5.2.10",
