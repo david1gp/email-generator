@@ -16,6 +16,7 @@
     "generateExports": "bun run src/generateExports.ts",
     "generateBarrel": "bun run src/generateBarrelImports.ts",
     "build": "rm -rf ./dist && bun tsc -p ./tsconfig.lib.json",
+    "prepare": "bun run build",
     "tail": "wrangler tail email-generator-worker",
     "test": "bun test --preload ./test/setup.ts",
     "test:w": "bun test --preload ./test/setup.ts --watch",
