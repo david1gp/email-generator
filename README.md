@@ -52,8 +52,8 @@ The `/renderEmailTemplate/markdownV1` endpoint renders trusted, self-authored Ma
 
 ### Environment Variables
 
-| Variable | Required | Description |
-| --- | --- | --- |
+| Variable                | Required               | Description                                                                                                                       |
+| ----------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `MARKDOWN_RENDER_TOKEN` | Yes (for `markdownV1`) | Bearer token secret required to access the trusted `markdownV1` rendering route. Set via Worker secrets or environment variables. |
 
 ## Templates
@@ -74,6 +74,7 @@ The `/renderEmailTemplate/markdownV1` endpoint renders trusted, self-authored Ma
 
 1. Clone the repository.
 2. Install dependencies:
+
    ```
    bun install
    ```
@@ -89,9 +90,11 @@ The `/renderEmailTemplate/markdownV1` endpoint renders trusted, self-authored Ma
   The server runs on `http://localhost:3055` (port configurable via `src/server/serverPortBun.ts`).
 
 - For React Email preview (optional):
+
   ```
   bun run dev:email
   ```
+
   This starts the React Email preview server for template development.
 
 ### With Cloudflare Workers

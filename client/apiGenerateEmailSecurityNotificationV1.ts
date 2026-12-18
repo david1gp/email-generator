@@ -1,8 +1,8 @@
 import type { PromiseResult } from "@adaptive-ds/result"
 import { emailTemplateName } from "./emailTemplateName.js"
-import type { SecurityNotificationV1Type } from "./types/SecurityNotificationV1Type.js"
-import type { GeneratedEmailType } from "./types/GeneratedEmailType.js"
 import { generateEmailApiCall } from "./generateEmailApiCall.js"
+import type { GeneratedEmailType } from "./types/GeneratedEmailType.js"
+import type { SecurityNotificationV1Type } from "./types/SecurityNotificationV1Type.js"
 
 export async function apiGenerateEmailSecurityNotificationV1(
   props: SecurityNotificationV1Type,

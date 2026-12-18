@@ -21,12 +21,12 @@ All consumers keep working and are verified end-to-end.
 
 ### Consumers
 
-| consumer | runtime | config | target |
-|---|---|---|---|
-| billing (also eventoren + semesterkur booking/invoice/offer emails) | Bun on our servers (prod + wonder1 preview) | `EMAIL_GENERATOR_BASE_URL` | `.contentoren.de` (tailnet) |
-| allgroups-chat, capitalflowacademy-v2, coachingcompany, filmschauspielschule (+ eventoren/semesterkur auth emails if direct) | self-hosted Convex actions (Podman on contentoren-server; previews on wonder1-server) | `BASE_URL_EMAIL_GENERATOR` | `.contentoren.de` (tailnet) |
-| nikolacalio | Cloudflare Pages Functions (cannot join tailnet) | `BASE_URL_EMAIL_GENERATOR` (`.env*`, `wrangler*.jsonc`) | **`.contentoren.com` (Worker)** |
-| allgroups-chat preview/dev | `email-generator.leg.tj` (separate public deployment) | | unchanged |
+| consumer                                                                                                                     | runtime                                                                               | config                                                  | target                          |
+| ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------- |
+| billing (also eventoren + semesterkur booking/invoice/offer emails)                                                          | Bun on our servers (prod + wonder1 preview)                                           | `EMAIL_GENERATOR_BASE_URL`                              | `.contentoren.de` (tailnet)     |
+| allgroups-chat, capitalflowacademy-v2, coachingcompany, filmschauspielschule (+ eventoren/semesterkur auth emails if direct) | self-hosted Convex actions (Podman on contentoren-server; previews on wonder1-server) | `BASE_URL_EMAIL_GENERATOR`                              | `.contentoren.de` (tailnet)     |
+| nikolacalio                                                                                                                  | Cloudflare Pages Functions (cannot join tailnet)                                      | `BASE_URL_EMAIL_GENERATOR` (`.env*`, `wrangler*.jsonc`) | **`.contentoren.com` (Worker)** |
+| allgroups-chat preview/dev                                                                                                   | `email-generator.leg.tj` (separate public deployment)                                 |                                                         | unchanged                       |
 
 ## Decisions
 

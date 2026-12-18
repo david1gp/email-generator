@@ -19,9 +19,9 @@ Use an intrinsic, no-query baseline:
 Example authoring decision:
 
 ```md
-| Plan | Status |
-| --- | --- |
-| Pro | Active |
+| Plan | Status  |
+| ---- | ------- |
+| Pro  | Active  |
 | Team | Pending |
 ```
 
@@ -118,20 +118,20 @@ passed
 
 Compatibility percentages are broad Caniemail estimates, not guarantees for this exact markup or future client releases.
 
-| Option | Evidence | Decision |
-| --- | --- | --- |
-| Native compact table that fits at every width | The `<table>` element is reported as 100% supported. Width, borders, padding, and pixel typography are established email primitives. | Recommended for intrinsically narrow data. |
-| `table-layout: fixed` | Estimated support is 54.84%. It helps equal-width wrapping where honored, but cannot be the only safeguard. Some clients impose their own table algorithm. | Retain inline as useful behavior; rely on content shape, not the property alone. |
-| Horizontal scrolling wrapper with `overflow-x: auto` | General `overflow` has broad reported support only when partial support is counted, but current Caniemail notes say content can be impossible to scroll in Gmail Android, Outlook Android, Yahoo Android, AOL Android, Proton Android, and others. Classic Outlook Windows does not provide a dependable scrolling fallback. | Reject as required behavior. It may clip the information it is meant to preserve. |
-| Media-query stacking or column hiding | `@media` is estimated at 80.48% including partial support. It is absent in classic Outlook Windows and account-dependent in Gmail mobile; Yahoo and other clients have query/head caveats. It also requires selectors to target generated descendants. | Reject as a baseline. Do not hide fields or switch table cells to blocks this way. |
-| Always setting `tr`, `th`, or `td` to `display:block` | It avoids a media query but destroys the desktop grid everywhere. Classic Outlook Windows only supports limited `display` behavior, and stacked values need repeated labels or `data-label` content that the current style map cannot generate. | Reject. |
-| Duplicate desktop table and mobile list with visibility toggles | Requires media queries, `display:none`, or client-specific conditional markup. Classic Outlook has nested-table `display:none` bugs. Duplicate content is risky for screen readers, forwarding, search, plain text, and clients that expose both versions. | Reject. |
-| CSS pseudo-element labels such as `td::before` | Requires generated content, attributes, and structural selectors. The built-in renderer cannot add the needed `data-label` attributes, and pseudo-element/selectors are not a dependable email baseline. | Reject. |
-| Fluid-hybrid inline-block cards | Can stack some layout columns without media queries, but robust desktop Outlook support requires ghost tables and specialized markup. Applying it to arbitrary data requires a custom renderer, repeats headers, and weakens table semantics. | Not proportionate for `markdownV1`; reconsider only with a new renderer and client-funded requirement. |
-| `word-break` or `overflow-wrap` as the solution | `word-break` is estimated at 65.86% including many buggy implementations. `overflow-wrap` is estimated at 22.58%; classic Outlook Windows is unsupported. | Progressive guard only. Do not permit long tokens because a wrapping declaration exists. |
-| Image of a table | Visually predictable but inaccessible, often scaled to unreadable text, affected by image blocking, not searchable/selectable, and absent from plain text. | Reject. |
-| Link to a web-hosted full table | Useful for optional detail but not for essential email content and does not repair the in-message summary. | Optional supplement only. |
-| Select table versus bullet/key-value form by content shape | Requires no viewport detection or new parser. It uses only the currently approved trusted Markdown syntax and survives removal of all style blocks. | Recommended. |
+| Option                                                          | Evidence                                                                                                                                                                                                                                                                                                                     | Decision                                                                                               |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Native compact table that fits at every width                   | The `<table>` element is reported as 100% supported. Width, borders, padding, and pixel typography are established email primitives.                                                                                                                                                                                         | Recommended for intrinsically narrow data.                                                             |
+| `table-layout: fixed`                                           | Estimated support is 54.84%. It helps equal-width wrapping where honored, but cannot be the only safeguard. Some clients impose their own table algorithm.                                                                                                                                                                   | Retain inline as useful behavior; rely on content shape, not the property alone.                       |
+| Horizontal scrolling wrapper with `overflow-x: auto`            | General `overflow` has broad reported support only when partial support is counted, but current Caniemail notes say content can be impossible to scroll in Gmail Android, Outlook Android, Yahoo Android, AOL Android, Proton Android, and others. Classic Outlook Windows does not provide a dependable scrolling fallback. | Reject as required behavior. It may clip the information it is meant to preserve.                      |
+| Media-query stacking or column hiding                           | `@media` is estimated at 80.48% including partial support. It is absent in classic Outlook Windows and account-dependent in Gmail mobile; Yahoo and other clients have query/head caveats. It also requires selectors to target generated descendants.                                                                       | Reject as a baseline. Do not hide fields or switch table cells to blocks this way.                     |
+| Always setting `tr`, `th`, or `td` to `display:block`           | It avoids a media query but destroys the desktop grid everywhere. Classic Outlook Windows only supports limited `display` behavior, and stacked values need repeated labels or `data-label` content that the current style map cannot generate.                                                                              | Reject.                                                                                                |
+| Duplicate desktop table and mobile list with visibility toggles | Requires media queries, `display:none`, or client-specific conditional markup. Classic Outlook has nested-table `display:none` bugs. Duplicate content is risky for screen readers, forwarding, search, plain text, and clients that expose both versions.                                                                   | Reject.                                                                                                |
+| CSS pseudo-element labels such as `td::before`                  | Requires generated content, attributes, and structural selectors. The built-in renderer cannot add the needed `data-label` attributes, and pseudo-element/selectors are not a dependable email baseline.                                                                                                                     | Reject.                                                                                                |
+| Fluid-hybrid inline-block cards                                 | Can stack some layout columns without media queries, but robust desktop Outlook support requires ghost tables and specialized markup. Applying it to arbitrary data requires a custom renderer, repeats headers, and weakens table semantics.                                                                                | Not proportionate for `markdownV1`; reconsider only with a new renderer and client-funded requirement. |
+| `word-break` or `overflow-wrap` as the solution                 | `word-break` is estimated at 65.86% including many buggy implementations. `overflow-wrap` is estimated at 22.58%; classic Outlook Windows is unsupported.                                                                                                                                                                    | Progressive guard only. Do not permit long tokens because a wrapping declaration exists.               |
+| Image of a table                                                | Visually predictable but inaccessible, often scaled to unreadable text, affected by image blocking, not searchable/selectable, and absent from plain text.                                                                                                                                                                   | Reject.                                                                                                |
+| Link to a web-hosted full table                                 | Useful for optional detail but not for essential email content and does not repair the in-message summary.                                                                                                                                                                                                                   | Optional supplement only.                                                                              |
+| Select table versus bullet/key-value form by content shape      | Requires no viewport detection or new parser. It uses only the currently approved trusted Markdown syntax and survives removal of all style blocks.                                                                                                                                                                          | Recommended.                                                                                           |
 
 Litmus describes both media-query stacking and a more code-heavy fluid-hybrid layout. Its examples concern hand-authored layout columns, use specialized markup and Outlook ghost tables, and note accessibility/order tradeoffs. They are not a drop-in transformation for `@react-email/markdown` data tables. The useful lesson for this project is that a single-column mobile baseline is safest when query support cannot be assumed.
 
@@ -158,9 +158,9 @@ The maximum two-column rule is authoring policy under the existing trusted model
 Input:
 
 ```md
-| Plan | Status |
-| --- | --- |
-| Pro | Active |
+| Plan | Status                                     |
+| ---- | ------------------------------------------ |
+| Pro  | Active                                     |
 | Team | [Pending review](https://example.com/team) |
 ```
 

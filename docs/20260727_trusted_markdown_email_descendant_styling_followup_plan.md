@@ -144,14 +144,14 @@ The Tailwind wrapper probe used `text-red-500 [&_p]:text-blue-500 space-y-4` aro
 
 The following Caniemail figures are broad estimates based on tested clients, not guarantees for a project's exact message or future client versions:
 
-| Feature | Estimated support including partial | Material caveat |
-| --- | ---: | --- |
-| Descendant combinator `.markdown p` | 87.81% | Gmail iOS/Android partial for non-Google accounts; some providers only support particular selector forms |
-| Child combinator `.markdown > p` | 75.61% | Same Gmail account caveat; less support than descendant |
-| Adjacent sibling `h2 + p` | 82.93% | Same Gmail account caveat; some providers require class/ID forms |
-| Class selector | 87.81% | Still depends on retained CSS; Gmail non-Google-account and Yahoo Android caveats |
-| Type selector | 82.93% | Same style-block/client caveats |
-| `<style>` element | 78.26% | Gmail does not support it in the body, mobile non-Google accounts are partial, Gmail limits a style tag to 16 KB, classic Outlook requires rules before use, and Yahoo Android has head handling bugs |
+| Feature                             | Estimated support including partial | Material caveat                                                                                                                                                                                       |
+| ----------------------------------- | ----------------------------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Descendant combinator `.markdown p` |                              87.81% | Gmail iOS/Android partial for non-Google accounts; some providers only support particular selector forms                                                                                              |
+| Child combinator `.markdown > p`    |                              75.61% | Same Gmail account caveat; less support than descendant                                                                                                                                               |
+| Adjacent sibling `h2 + p`           |                              82.93% | Same Gmail account caveat; some providers require class/ID forms                                                                                                                                      |
+| Class selector                      |                              87.81% | Still depends on retained CSS; Gmail non-Google-account and Yahoo Android caveats                                                                                                                     |
+| Type selector                       |                              82.93% | Same style-block/client caveats                                                                                                                                                                       |
+| `<style>` element                   |                              78.26% | Gmail does not support it in the body, mobile non-Google accounts are partial, Gmail limits a style tag to 16 KB, classic Outlook requires rules before use, and Yahoo Android has head handling bugs |
 
 Google's current official Gmail documentation says Gmail supports inline style blocks and standard CSS, but only a subset of selectors and properties; its selector section explicitly promises class, element, and ID selectors and warns that unsupported CSS may be ignored. A descendant selector therefore has useful compatibility evidence but is not as strong a contract as a directly inlined declaration.
 
@@ -166,20 +166,20 @@ Google's current official Gmail documentation says Gmail supports inline style b
 
 ### Property Compatibility Relevant To Markdown
 
-| Property or mechanism | Evidence | Decision |
-| --- | --- | --- |
-| Pixel typography and spacing | Conservative and compatible with the current templates | Use directly inline on mapped tags |
-| `rem` | Caniemail estimates 69.05%; classic Outlook Windows is unsupported | Do not use for critical Markdown type/spacing |
-| Positive pixel margins | Broad support, but classic Outlook has element/background quirks and no `auto` | Use explicit positive values; avoid negative/auto reliance |
-| `list-style-type` | Broad; classic Outlook supports only type from the broader shorthand family | Use native lists and simple type; do not use `list-style-image` |
-| `overflow-wrap` | 22.58% including partial; absent in classic Outlook Windows | Do not treat as the only long-token safeguard |
-| `word-break` | 65.86% including partial with many buggy implementations; absent in classic Outlook Windows | Use only after fixture/client tests and accept degradation |
-| `white-space` | 92.68% including partial for tested `nowrap`/`pre`; `pre` has mobile/webmail exceptions | Keep code simple and test it; do not depend on advanced values |
-| `border-radius` | 82.92% including partial; classic Outlook requires VML for true rounded rendering | Decorative only; square fallback must remain acceptable |
-| `flex` and `grid` | Both estimate 82.93% including partial but are absent in classic Outlook Windows and account-dependent in Gmail | Never use for critical Markdown layout |
-| CSS variables | 45.24%; declarations are stripped/unsupported in Gmail and classic Outlook | Resolve to literal values before render |
-| `!important` | 85.72% including partial with syntax/location-specific client bugs; classic Outlook does not support it inline | Avoid as a compatibility strategy |
-| Media queries | Supported only in retained style blocks and vary by client | Progressive enhancement only; base Markdown must work without them |
+| Property or mechanism        | Evidence                                                                                                        | Decision                                                           |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Pixel typography and spacing | Conservative and compatible with the current templates                                                          | Use directly inline on mapped tags                                 |
+| `rem`                        | Caniemail estimates 69.05%; classic Outlook Windows is unsupported                                              | Do not use for critical Markdown type/spacing                      |
+| Positive pixel margins       | Broad support, but classic Outlook has element/background quirks and no `auto`                                  | Use explicit positive values; avoid negative/auto reliance         |
+| `list-style-type`            | Broad; classic Outlook supports only type from the broader shorthand family                                     | Use native lists and simple type; do not use `list-style-image`    |
+| `overflow-wrap`              | 22.58% including partial; absent in classic Outlook Windows                                                     | Do not treat as the only long-token safeguard                      |
+| `word-break`                 | 65.86% including partial with many buggy implementations; absent in classic Outlook Windows                     | Use only after fixture/client tests and accept degradation         |
+| `white-space`                | 92.68% including partial for tested `nowrap`/`pre`; `pre` has mobile/webmail exceptions                         | Keep code simple and test it; do not depend on advanced values     |
+| `border-radius`              | 82.92% including partial; classic Outlook requires VML for true rounded rendering                               | Decorative only; square fallback must remain acceptable            |
+| `flex` and `grid`            | Both estimate 82.93% including partial but are absent in classic Outlook Windows and account-dependent in Gmail | Never use for critical Markdown layout                             |
+| CSS variables                | 45.24%; declarations are stripped/unsupported in Gmail and classic Outlook                                      | Resolve to literal values before render                            |
+| `!important`                 | 85.72% including partial with syntax/location-specific client bugs; classic Outlook does not support it inline  | Avoid as a compatibility strategy                                  |
+| Media queries                | Supported only in retained style blocks and vary by client                                                      | Progressive enhancement only; base Markdown must work without them |
 
 ## Exactly What Is Unsafe Or Unreliable
 
@@ -317,18 +317,18 @@ Decision: **Retain as the default for all existing transactional templates and u
 
 ## Decision Matrix
 
-| Requirement | Built-in Markdown + direct map | Custom AST/component map | No Markdown |
-| --- | --- | --- | --- |
-| Sole trusted author | Best minimal fit | Valid but more machinery | Valid |
-| Reliable element styles | Strong with complete inline map | Strongest control with inline mapped components | Strongest |
-| Container descendant selectors | Not recommended | Unnecessary | Unnecessary |
-| Technical raw HTML rejection | No | Yes | Yes by absence of parser |
-| Technical element allowlist | No | Yes | Yes by component API |
-| Project component reuse | Limited | Strong | Strongest |
-| Long-form authoring | Strong | Strong | Weakest |
-| Structured/dynamic transactional layout | Weak | Moderate | Strongest |
-| Incremental bundle/runtime cost | Lowest | Highest of these choices | None |
-| Current recommendation | Choose for trusted prose | Choose when guarantees broaden | Keep for existing structured templates |
+| Requirement                             | Built-in Markdown + direct map  | Custom AST/component map                        | No Markdown                            |
+| --------------------------------------- | ------------------------------- | ----------------------------------------------- | -------------------------------------- |
+| Sole trusted author                     | Best minimal fit                | Valid but more machinery                        | Valid                                  |
+| Reliable element styles                 | Strong with complete inline map | Strongest control with inline mapped components | Strongest                              |
+| Container descendant selectors          | Not recommended                 | Unnecessary                                     | Unnecessary                            |
+| Technical raw HTML rejection            | No                              | Yes                                             | Yes by absence of parser               |
+| Technical element allowlist             | No                              | Yes                                             | Yes by component API                   |
+| Project component reuse                 | Limited                         | Strong                                          | Strongest                              |
+| Long-form authoring                     | Strong                          | Strong                                          | Weakest                                |
+| Structured/dynamic transactional layout | Weak                            | Moderate                                        | Strongest                              |
+| Incremental bundle/runtime cost         | Lowest                          | Highest of these choices                        | None                                   |
+| Current recommendation                  | Choose for trusted prose        | Choose when guarantees broaden                  | Keep for existing structured templates |
 
 ## Future Style Contract
 
