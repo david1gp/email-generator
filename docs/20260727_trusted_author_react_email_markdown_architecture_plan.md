@@ -297,18 +297,18 @@ The published client remains React-free and continues to return `PromiseResult<G
 
 ## Module Boundaries
 
-| Module | Owns | Must Not Own |
-| --- | --- | --- |
-| `client/types/MarkdownV1Type.ts` | Public request shape | React/renderer details |
-| `client/apiGenerateEmailMarkdownV1.ts` | Typed HTTP call | Content parsing or trust decisions |
-| `src/server/schemas/markdownV1Schema.ts` | Runtime shape/length validation | HTML sanitization claims |
-| `src/server/routes/addRoutesTemplates.ts` | JSON parsing, schema enforcement, status mapping | Email presentation |
-| Auth middleware/route policy | Caller identity and access | Markdown safety or styling |
-| `src/server/render/renderMarkdownV1.tsx` | HTML/text render orchestration | Request parsing/authentication |
-| `src/templates/markdown/MarkdownV1Template.tsx` | Template composition and fallbacks | Network or storage access |
-| `src/template_parts/EmailLayout.tsx` | Shared document/app shell | Template-specific content |
-| `src/template_parts/TrustedMarkdownContent.tsx` | Built-in Markdown and email-safe styles | Sanitization, fetching, arbitrary options |
-| `src/template_parts/Footer.tsx` | Existing footer rendering | Markdown content |
+| Module                                          | Owns                                             | Must Not Own                              |
+| ----------------------------------------------- | ------------------------------------------------ | ----------------------------------------- |
+| `client/types/MarkdownV1Type.ts`                | Public request shape                             | React/renderer details                    |
+| `client/apiGenerateEmailMarkdownV1.ts`          | Typed HTTP call                                  | Content parsing or trust decisions        |
+| `src/server/schemas/markdownV1Schema.ts`        | Runtime shape/length validation                  | HTML sanitization claims                  |
+| `src/server/routes/addRoutesTemplates.ts`       | JSON parsing, schema enforcement, status mapping | Email presentation                        |
+| Auth middleware/route policy                    | Caller identity and access                       | Markdown safety or styling                |
+| `src/server/render/renderMarkdownV1.tsx`        | HTML/text render orchestration                   | Request parsing/authentication            |
+| `src/templates/markdown/MarkdownV1Template.tsx` | Template composition and fallbacks               | Network or storage access                 |
+| `src/template_parts/EmailLayout.tsx`            | Shared document/app shell                        | Template-specific content                 |
+| `src/template_parts/TrustedMarkdownContent.tsx` | Built-in Markdown and email-safe styles          | Sanitization, fetching, arbitrary options |
+| `src/template_parts/Footer.tsx`                 | Existing footer rendering                        | Markdown content                          |
 
 ## Data Flow
 

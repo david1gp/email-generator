@@ -146,20 +146,20 @@ Own one module-level `markdownContainerStyles` object and one module-level `mark
 
 Translate the visual values from existing templates into literal, pixel-based styles. The initial map should use these values, with changes requiring rendered-fixture review:
 
-| Style key | Required direct values | Existing source |
-| --- | --- | --- |
-| Container | Web-safe sans-serif family and literal base color; no descendant selectors | Existing `font-sans` body intent |
-| `p` | `fontSize: 18`, `lineHeight: "28px"`, `margin: "16px 0 4px"`, literal text color | `text-lg mb-1` `Text` output |
-| `bold` | `fontWeight: 600` | `font-semibold` |
-| `link` | `color: "#155dfc"`, `textDecoration: "none"`, `fontSize: 18`, `lineHeight: "28px"` | `text-blue-600 no-underline text-lg` |
-| `ul` | `listStyleType: "disc"`, `paddingLeft: 24`, `margin: "16px 0 4px"` | Existing 18 px prose spacing, conservative native list |
-| `li` | `fontSize: 18`, `lineHeight: "28px"`, `margin: "0 0 4px"`, literal text color | `text-lg mb-1` |
-| `table` | `width: "100%"`, `tableLayout: "fixed"`, `borderCollapse: "collapse"`, `backgroundColor: "#ffffff"`, `margin: "8px 0 16px"` | Invoice details width, `mt-2`, white container |
-| `thead` | `backgroundColor: "#f9fafb"`, `fontWeight: 600`, literal heading color | Invoice `bg-gray-50`, value `font-semibold` |
-| `tbody` | `backgroundColor: "#ffffff"` | Main content background |
-| `tr` | `verticalAlign: "top"` | Email-safe row alignment |
-| `th` | `padding: 12`, `border: "1px solid #eaeaea"`, `fontSize: 18`, `lineHeight: "28px"`, `fontWeight: 600`, `textAlign: "left"` | Invoice `p-3`, border, text-lg, font-semibold |
-| `td` | The full shared cell style: `padding: 12`, `border: "1px solid #eaeaea"`, `fontSize: 18`, `lineHeight: "28px"`, `textAlign: "left"`, literal cell color | Invoice details cells and border palette |
+| Style key | Required direct values                                                                                                                                  | Existing source                                        |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Container | Web-safe sans-serif family and literal base color; no descendant selectors                                                                              | Existing `font-sans` body intent                       |
+| `p`       | `fontSize: 18`, `lineHeight: "28px"`, `margin: "16px 0 4px"`, literal text color                                                                        | `text-lg mb-1` `Text` output                           |
+| `bold`    | `fontWeight: 600`                                                                                                                                       | `font-semibold`                                        |
+| `link`    | `color: "#155dfc"`, `textDecoration: "none"`, `fontSize: 18`, `lineHeight: "28px"`                                                                      | `text-blue-600 no-underline text-lg`                   |
+| `ul`      | `listStyleType: "disc"`, `paddingLeft: 24`, `margin: "16px 0 4px"`                                                                                      | Existing 18 px prose spacing, conservative native list |
+| `li`      | `fontSize: 18`, `lineHeight: "28px"`, `margin: "0 0 4px"`, literal text color                                                                           | `text-lg mb-1`                                         |
+| `table`   | `width: "100%"`, `tableLayout: "fixed"`, `borderCollapse: "collapse"`, `backgroundColor: "#ffffff"`, `margin: "8px 0 16px"`                             | Invoice details width, `mt-2`, white container         |
+| `thead`   | `backgroundColor: "#f9fafb"`, `fontWeight: 600`, literal heading color                                                                                  | Invoice `bg-gray-50`, value `font-semibold`            |
+| `tbody`   | `backgroundColor: "#ffffff"`                                                                                                                            | Main content background                                |
+| `tr`      | `verticalAlign: "top"`                                                                                                                                  | Email-safe row alignment                               |
+| `th`      | `padding: 12`, `border: "1px solid #eaeaea"`, `fontSize: 18`, `lineHeight: "28px"`, `fontWeight: 600`, `textAlign: "left"`                              | Invoice `p-3`, border, text-lg, font-semibold          |
+| `td`      | The full shared cell style: `padding: 12`, `border: "1px solid #eaeaea"`, `fontSize: 18`, `lineHeight: "28px"`, `textAlign: "left"`, literal cell color | Invoice details cells and border palette               |
 
 Use a conservative web-safe/system font stack resolved to a literal string. Use `#000000` for ordinary/header text and `#4a5565` only where the design intentionally mirrors invoice secondary labels. Do not use `rem`, `em` for critical sizes, CSS variables, flex, grid, pseudo-selectors, `!important`, media-query-only styles, or required rounded corners.
 
