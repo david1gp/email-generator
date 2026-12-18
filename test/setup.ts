@@ -1,6 +1,15 @@
 import { afterAll, beforeAll } from "bun:test"
 import { type ChildProcess, spawn } from "node:child_process"
-import { serverPortBun } from "../src/server/ports/serverPortBun.js"
+
+// Use a free port unless PORT is set explicitly, so a dev server or another process on 3055 cannot break the run.
+// Must run before serverPortBun is first evaluated, hence the dynamic import below.
+if (!process.env.PORT) {
+  const probe = Bun.listen({ hostname: "127.0.0.1", port: 0, socket: { data() {} } })
+  process.env.PORT = String(probe.port)
+  probe.stop(true)
+}
+
+const { serverPortBun } = await import("../src/server/ports/serverPortBun.js")
 
 const BASE_URL = `http://127.0.0.1:${serverPortBun}`
 const HEALTH_URL = BASE_URL + "/health"
