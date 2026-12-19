@@ -8,7 +8,7 @@ WorkingDirectory=%h/current
 EnvironmentFile=%h/.config/email-generator/env
 EnvironmentFile=%h/.config/email-generator/prodctl-ports.env
 Environment=PATH=%h/.bun/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=%h/.bun/bin/bun run src/server/server.ts
+ExecStart=/usr/bin/env bash %h/current/ops/prod/start.bash
 Restart=on-failure
 RestartSec=2
 
