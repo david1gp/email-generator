@@ -7,8 +7,9 @@ Type=simple
 WorkingDirectory=%h/current
 EnvironmentFile=%h/.config/email-generator/env
 EnvironmentFile=%h/.config/email-generator/prodctl-ports.env
+EnvironmentFile=-%h/current/.prodctl-runtime.env
 Environment=PATH=%h/.bun/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/usr/bin/env bash %h/current/ops/prod/start.bash
+ExecStart=/usr/local/bin/bun --aot-program-file .bun-aot/email-generator.aot
 Restart=on-failure
 RestartSec=2
 
