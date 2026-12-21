@@ -22,7 +22,8 @@ git -C "$REPO_DIR" archive --format=tar HEAD -o "$ARCHIVE"
 printf '%s\n' "$sha" >"$WORK_DIR/.prodctl-sha"
 git -C "$REPO_DIR" rev-list --count HEAD >"$WORK_DIR/.prodctl-commit-count"
 tar -rf "$ARCHIVE" -C "$WORK_DIR" .prodctl-sha .prodctl-commit-count
+entries="$(tar -tf "$ARCHIVE")"
 for required in ops/prod/prodctl.json ops/prod/systemd/email-generator.service src/server/server.ts; do
-  tar -tf "$ARCHIVE" | grep -Fxq -- "$required" || { echo "error: $required missing from deployment archive" >&2; exit 1; }
+  grep -Fxq -- "$required" <<<"$entries" || { echo "error: $required missing from deployment archive" >&2; exit 1; }
 done
 ssh -o BatchMode=yes -o IdentitiesOnly=yes contentoren-prodctl deploy "$APP" <"$ARCHIVE"
