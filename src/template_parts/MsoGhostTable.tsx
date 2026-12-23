@@ -40,10 +40,10 @@ export function MsoGhostTable(p: MsoGhostTableProps) {
 
   return (
     <>
-      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static, non-user Outlook markup */}
+      {/* eslint-disable-next-line react/no-danger -- static, non-user Outlook markup */}
       <span dangerouslySetInnerHTML={{ __html: open }} />
       {p.children}
-      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static, non-user Outlook markup */}
+      {/* eslint-disable-next-line react/no-danger -- static, non-user Outlook markup */}
       <span dangerouslySetInnerHTML={{ __html: close }} />
     </>
   )

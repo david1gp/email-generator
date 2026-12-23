@@ -30,7 +30,7 @@ export function EmailLayout(p: EmailLayoutProps) {
     <Html {...outlookNamespaceProps}>
       {/* Raw <head>: conditional comments cannot be expressed as JSX elements.
           It sits outside <Tailwind>, which therefore never needs to clone it. */}
-      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static, non-user Outlook markup */}
+      {/* eslint-disable-next-line react/no-danger -- static, non-user Outlook markup */}
       <head dangerouslySetInnerHTML={{ __html: outlookSafeHeadHtml }} />
       <Preview>{p.preview}</Preview>
       {/* pixelBasedPreset emits px instead of rem, which classic Outlook cannot resolve */}
